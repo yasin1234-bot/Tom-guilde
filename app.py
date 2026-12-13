@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  TOM_ BR RANK GLORY — Master Web System & Core Automation
-#  Brand: TOM_ | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+#  UMMIL__ BR RANK GLORY — Master Web System & Core AuUMMIL_ation
+#  Brand: UMMIL__ | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
 import asyncio
@@ -186,19 +186,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[TOM_ OK] {text}", Colors.GREEN)
+    print_colored(f"[UMMIL__ OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[TOM_ ERR] {text}", Colors.RED)
+    print_colored(f"[UMMIL__ ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[TOM_ WARN] {text}", Colors.YELLOW)
+    print_colored(f"[UMMIL__ WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[TOM_ INFO] {text}", Colors.CYAN)
+    print_colored(f"[UMMIL__ INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -238,7 +238,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [TOM_-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [UMMIL__-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -505,8 +505,8 @@ def _ensure_user(users: dict, session: dict) -> dict:
 def load_coupons() -> dict:
     if not os.path.exists(COUPONS_FILE):
         default_coupons = {
-            "TOM_-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-            "TOM_-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+            "UMMIL__-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+            "UMMIL__-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
         }
         save_coupons(default_coupons)
         return default_coupons
@@ -1092,14 +1092,14 @@ async def send_keep_alive(region="BD") -> bytes:
         return bytes.fromhex("0219")
 
 
-# ==================== TOM_ BR RANK SQUAD PACKETS ====================
+# ==================== UMMIL__ BR RANK SQUAD PACKETS ====================
 _BRR_14_1 = "08FBA33B0522052002041B0222220007000C00010004000547E265AE1080779546762514110104076fa2e8770e748c3f6a68ed75000000ff08080500cacfa16d"
 _BRR_14_3 = "0107090a0b120f19202729"
 _BRR_14_7 = "1002"
 _BRR_14_11 = "0362625351"
 
 
-def _TOM__br_prefix(region="BD") -> str:
+def _UMMIL___br_prefix(region="BD") -> str:
     reg = str(region or "BD").upper()
     if reg == "IND":
         return "0514"
@@ -1108,7 +1108,7 @@ def _TOM__br_prefix(region="BD") -> str:
     return "0515"
 
 
-def TOM__create_team(key: bytes, iv: bytes, game_version="1.132.21", region="BD") -> bytes:
+def UMMIL___create_team(key: bytes, iv: bytes, game_version="1.132.21", region="BD") -> bytes:
     """Create a BR Ranked squad room."""
     reg = str(region or "BD").upper()
     fields = {
@@ -1133,10 +1133,10 @@ def TOM__create_team(key: bytes, iv: bytes, game_version="1.132.21", region="BD"
                  {1: 29, 2: 204}, {1: 22, 2: 120}, {1: 14, 2: 175}, {1: 21}],
         }
     }
-    return create_packet(create_proto(fields).hex(), _TOM__br_prefix(reg), key, iv)
+    return create_packet(create_proto(fields).hex(), _UMMIL___br_prefix(reg), key, iv)
 
 
-def TOM__join_match(account_id: int, group_id: str, key: bytes, iv: bytes, region="BD", game_version="1.132.21") -> bytes:
+def UMMIL___join_match(account_id: int, group_id: str, key: bytes, iv: bytes, region="BD", game_version="1.132.21") -> bytes:
     """BR Ranked - join match room packet."""
     reg = str(region or "BD").upper()
     fields = {
@@ -1154,17 +1154,17 @@ def TOM__join_match(account_id: int, group_id: str, key: bytes, iv: bytes, regio
             24: "https://dl-sg-production.freefiremobile.com/", 27: {1: 2, 2: 4}
         }
     }
-    return create_packet(create_proto(fields).hex(), _TOM__br_prefix(reg), key, iv)
+    return create_packet(create_proto(fields).hex(), _UMMIL___br_prefix(reg), key, iv)
 
 
-def TOM__start_match(account_id: int, key: bytes, iv: bytes, region="BD") -> bytes:
+def UMMIL___start_match(account_id: int, key: bytes, iv: bytes, region="BD") -> bytes:
     """BR Ranked - leader starts matchmaking."""
     reg = str(region or "BD").upper()
     fields = {1: 9, 2: {1: int(account_id), 7: {1: "IDC3", 2: 410, 3: reg}}}
-    return create_packet(create_proto(fields).hex(), _TOM__br_prefix(reg), key, iv)
+    return create_packet(create_proto(fields).hex(), _UMMIL___br_prefix(reg), key, iv)
 
 
-def TOM__get_team(account_id: int, key: bytes, iv: bytes) -> bytes:
+def UMMIL___get_team(account_id: int, key: bytes, iv: bytes) -> bytes:
     """BR Ranked - refresh squad state."""
     return create_packet(create_proto({1: 72, 2: {1: int(account_id)}}).hex(), "0515", key, iv)
 
@@ -1172,19 +1172,19 @@ def TOM__get_team(account_id: int, key: bytes, iv: bytes) -> bytes:
 def invite_player_in_team(target_uid: int, key: bytes, iv: bytes, region="BD") -> bytes:
     reg = str(region or "BD").upper()
     fields = {1: 2, 2: {1: int(target_uid), 3: {1: "IDC1", 2: 500, 3: reg}}}
-    return create_packet(create_proto(fields).hex(), _TOM__br_prefix(reg), key, iv)
+    return create_packet(create_proto(fields).hex(), _UMMIL___br_prefix(reg), key, iv)
 
 
 def accept_team_invite(target_uid: int, group_id: str, key: bytes, iv: bytes, region="BD") -> bytes:
     reg = str(region or "BD").upper()
     fields = {1: 3, 2: {1: int(target_uid), 2: str(group_id), 3: {1: "IDC1", 2: 500, 3: reg}}}
-    return create_packet(create_proto(fields).hex(), _TOM__br_prefix(reg), key, iv)
+    return create_packet(create_proto(fields).hex(), _UMMIL___br_prefix(reg), key, iv)
 
 
 def ready_for_game(uid: int, key: bytes, iv: bytes, region="BD") -> bytes:
     reg = str(region or "BD").upper()
     fields = {1: 5, 2: {1: int(uid), 2: 1, 3: {1: "IDC1", 2: 500, 3: reg}}}
-    return create_packet(create_proto(fields).hex(), _TOM__br_prefix(reg), key, iv)
+    return create_packet(create_proto(fields).hex(), _UMMIL___br_prefix(reg), key, iv)
 
 
 def team_fresh(account_id: int, key: bytes, iv: bytes) -> bytes:
@@ -1193,7 +1193,7 @@ def team_fresh(account_id: int, key: bytes, iv: bytes) -> bytes:
 
 
 def start_match_team(account_id: int, key: bytes, iv: bytes, region="BD") -> bytes:
-    return TOM__start_match(account_id, key, iv, region)
+    return UMMIL___start_match(account_id, key, iv, region)
 
 
 # ==================== BATTLE ROYALE START PACKET ====================
@@ -1889,7 +1889,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                                 "uid": str(uid),
                                 "password": password or str(acc.get("password")),
                                 "account_id": str(acc.get("account_id") or uid),
-                                "nickname": acc.get("name") or f"TOM__{str(uid)[-4:]}",
+                                "nickname": acc.get("name") or f"UMMIL___{str(uid)[-4:]}",
                                 "region": (region_override or acc.get("region") or region).upper(),
                                 "level": int(acc.get("level", 2) or 2),
                                 "exp": int(acc.get("exp", 48) or 48),
@@ -1997,7 +1997,7 @@ async def process_account_uid_pass(uid: str, password: str, region_override: Opt
                     return v["data"]
                 return v if v is not None else d
 
-            nickname = _gf(4) or f"TOM__{str(uid)[-4:]}"
+            nickname = _gf(4) or f"UMMIL___{str(uid)[-4:]}"
             level = int(_gf(6, 1) or 1)
             exp = int(_gf(7, 0) or 0)
             likes = int(_gf(8, 0) or 0)
@@ -2048,7 +2048,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
 
     bot_state.register_account(
         uid=uid_str,
-        nickname=account_data.get("nickname", f"TOM__{uid_str[-4:]}"),
+        nickname=account_data.get("nickname", f"UMMIL___{uid_str[-4:]}"),
         region=region,
         level=account_data.get("level", 1),
         exp=account_data.get("exp", 0),
@@ -2145,8 +2145,8 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
             bot_state.log(f"[TEAM {group_id}] {uid_str} is Squad Leader! Creating BR squad...", "success")
             await asyncio.sleep(TEAM_READY_DELAY)
 
-            # Send TOM_ BR Ranked Create Team Packet
-            pkt = TOM__create_team(key, iv, region=region)
+            # Send UMMIL__ BR Ranked Create Team Packet
+            pkt = UMMIL___create_team(key, iv, region=region)
             if not writer.is_closing():
                 writer.write(pkt)
                 await writer.drain()
@@ -2181,7 +2181,7 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
                             await writer.drain()
                         await asyncio.sleep(0.15)
                         # Start BR Match
-                        sm = TOM__start_match(int(account_id), key, iv, region=region)
+                        sm = UMMIL___start_match(int(account_id), key, iv, region=region)
                         if not writer.is_closing():
                             writer.write(sm)
                             await writer.drain()
@@ -2429,7 +2429,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "TOM_", owner_username: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "UMMIL__", owner_username: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -2460,7 +2460,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
         bot_state.log(s, "info")
 
     try:
-        _prog(f"[TOM_ GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[UMMIL__ GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         bot_state.create_meta["step"] = 2
         bot_state.create_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2471,7 +2471,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix="TOM_TxP_",
+                prefix="UMMIL__TxP_",
                 active_mode=True,
                 callback=_prog
             )
@@ -2532,7 +2532,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
                 "uid": uid_s,
                 "password": str(a["password"]),
                 "account_id": str(a.get("account_id") or uid_s),
-                "nickname": str(a.get("name") or a.get("nickname") or f"TOM__{uid_s[-4:]}"),
+                "nickname": str(a.get("name") or a.get("nickname") or f"UMMIL___{uid_s[-4:]}"),
                 "region": region,
                 "level": int(a.get("level", 2) or 2),
                 "exp": int(a.get("exp", 48) or 48),
@@ -2565,7 +2565,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             acc_id_s = str(a.get("account_id") or uid_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"TOM__{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"UMMIL___{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -2585,7 +2585,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             _prog(f"   [OK] Bot worker {i+1}/{len(accounts)} active (UID: {a['uid']})")
 
         bot_state.create_meta["stage_text"] = f"Group ready · {len(accounts)}/{count} bots live!"
-        _prog(f"[READY] All {len(accounts)} TOM_ BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {len(accounts)} UMMIL__ BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2599,7 +2599,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
 # ==================== WEB HANDLERS & ROUTING ====================
 
 # ==================== PAGE RENDERING (logo embed + 3D background) ====================
-_LOGO_CANDIDATES = ("logo.jpg", "TOM TxP_logo.jpg", "logo.png")
+_LOGO_CANDIDATES = ("logo.jpg", "UMMIL_ TxP_logo.jpg", "logo.png")
 _LOGO_FALLBACK_SVG = (
     "data:image/svg+xml;utf8,"
     "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E"
@@ -2635,7 +2635,8 @@ def _render_page(filename: str, fallback_title: str, fx_opacity: str = "1") -> "
     with open(path, "r", encoding="utf-8") as f:
         html = f.read()
     uri = _logo_data_uri()
-    for old in ("/assets/TOM%20TxP_logo.jpg", "/assets/TOM TxP_logo.jpg"):
+    for old in ("/assets/UMMIL_%20TxP_logo.jpg", "/assets/UMMIL_ TxP_logo.jpg",
+                "/assets/TOM%20TxP_logo.jpg", "/assets/TOM TxP_logo.jpg"):
         html = html.replace(old, uri)
     extra = ""
     for part in ("_perf.html", "_fx.html", "_tg.html"):
@@ -2661,23 +2662,23 @@ async def serve_logo(request):
 
 
 async def serve_index(request):
-    return _render_page("index.html", "TOM_ CONTROL CENTER", "0.5")
+    return _render_page("index.html", "UMMIL__ CONTROL CENTER", "0.5")
 
 
 async def serve_dashboard(request):
-    return _render_page("dashboard.html", "TOM_ GLORY DASHBOARD", "0.55")
+    return _render_page("dashboard.html", "UMMIL__ GLORY DASHBOARD", "0.55")
 
 
 async def serve_login(request):
-    return _render_page("login.html", "TOM_ GLORY LOGIN", "0.9")
+    return _render_page("login.html", "UMMIL__ GLORY LOGIN", "0.9")
 
 
 async def serve_admin(request):
-    return _render_page("admin.html", "TOM_ GLORY ADMIN", "0.4")
+    return _render_page("admin.html", "UMMIL__ GLORY ADMIN", "0.4")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "TOM_ GLORY", "version": "OB55"})
+    return aiohttp.web.json_response({"pong": True, "app": "UMMIL__ GLORY", "version": "OB55"})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -2845,8 +2846,8 @@ async def api_create_team(request):
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
         count = max(1, min(4, count))
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "TOM_"))
-        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} TOM_ bots for {region}..."})
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "UMMIL__"))
+        return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} UMMIL__ bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -3005,7 +3006,7 @@ def _normalize_username(raw) -> Optional[str]:
 
 
 async def api_login(request):
-    """Username-only login: any username logs in; unknown usernames are created automatically."""
+    """Username-only login: any username logs in; unknown usernames are created auUMMIL_atically."""
     try:
         body = await request.json()
     except Exception:
@@ -3083,7 +3084,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "TOM_", owner_username=s["username"]))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "UMMIL__", owner_username=s["username"]))
     return aiohttp.web.json_response({"ok": True})
 
 
@@ -3157,7 +3158,7 @@ async def api_teams(request):
             bots_live.append({
                 "uid": str(live.get("uid") or gid),
                 "auth_uid": auid,
-                "nickname": live.get("nickname") or a.get("nickname") or f"TOM__{auid[-4:]}",
+                "nickname": live.get("nickname") or a.get("nickname") or f"UMMIL___{auid[-4:]}",
                 "status": st,
                 "is_paused": paused,
                 "active_matches": am,
@@ -3407,7 +3408,7 @@ async def api_squad_info(request):
             account_id = str(a.get("account_id", "")).strip()
             acc_info = bot_state.get_account(auth_uid) or bot_state.get_account(account_id)
             token = acc_info.get("token") or (token_cache.get(auth_uid) or {}).get("token") or a.get("jwt_token") or a.get("token") or ""
-            nickname = acc_info.get("nickname") or a.get("nickname") or f"TOM__{auth_uid[-4:]}"
+            nickname = acc_info.get("nickname") or a.get("nickname") or f"UMMIL___{auth_uid[-4:]}"
             bots.append({
                 "nickname": nickname,
                 "account_id": account_id or auth_uid,
@@ -3848,7 +3849,7 @@ async def api_admin_create_coupon(request):
     codes = []
     now_t = time.time()
     for _ in range(count):
-        code = "TOM_-" + secrets.token_hex(4).upper()
+        code = "UMMIL__-" + secrets.token_hex(4).upper()
         coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
         codes.append(code)
     save_coupons(coupons)
@@ -4185,7 +4186,7 @@ def create_web_app() -> aiohttp.web.Application:
 async def main():
     print_colored("========================================================", Colors.MAGENTA)
     print_colored("          J X E   B R   R A N K   G L O R Y             ", Colors.MAGENTA)
-    print_colored("        Modern Web System - Free Fire Automation        ", Colors.CYAN)
+    print_colored("        Modern Web System - Free Fire AuUMMIL_ation        ", Colors.CYAN)
     print_colored("========================================================", Colors.MAGENTA)
 
     app = create_web_app()
@@ -4194,7 +4195,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"TOM_ BR Rank Glory Web Server Online -> http://localhost:{WEB_PORT}")
+    print_success(f"UMMIL__ BR Rank Glory Web Server Online -> http://localhost:{WEB_PORT}")
     print_info(f"User Portal      : http://localhost:{WEB_PORT}/")
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
@@ -4233,7 +4234,7 @@ async def main():
                         "uid": uid,
                         "password": pwd,
                         "account_id": str(a.get("account_id") or uid),
-                        "nickname": str(a.get("nickname") or f"TOM__{uid[-4:]}"),
+                        "nickname": str(a.get("nickname") or f"UMMIL___{uid[-4:]}"),
                         "region": reg,
                         "level": int(a.get("level", 2) or 2),
                         "exp": int(a.get("exp", 48) or 48),
@@ -4285,4 +4286,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("TOM_ Web System stopped.")
+        print_warning("UMMIL__ Web System stopped.")
