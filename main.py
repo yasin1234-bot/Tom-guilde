@@ -475,6 +475,9 @@ async def _get_total_match_count() -> int:
 
 
 # ==================== USERS & COUPONS ====================
+UNLIMITED_CREDITS = 999999999
+
+
 def load_users() -> dict:
     if not os.path.exists(USERS_FILE):
         default_users = {
@@ -2786,7 +2789,7 @@ async def api_register(request):
     users[u] = {
         "password": _hash_password(p),
         "is_admin": False,
-        "credits": 0,
+        "credits": UNLIMITED_CREDITS,
         "guilds": [],
         "created": time.time(),
     }
@@ -2828,7 +2831,7 @@ async def api_me(request):
         "ok": True,
         "username": s["username"],
         "is_admin": s.get("is_admin", False),
-        "credits": user_rec.get("credits", 0),
+        "credits": UNLIMITED_CREDITS,
         "guilds": user_rec.get("guilds", []),
     })
 
@@ -2846,10 +2849,7 @@ async def api_redeem(request):
     coupons[code]["used_by"] = s["username"]
     coupons[code]["used_at"] = time.time()
     save_coupons(coupons)
-    users = load_users()
-    users[s["username"]]["credits"] = users[s["username"]].get("credits", 0) + credits
-    save_users(users)
-    return aiohttp.web.json_response({"ok": True, "credits_added": credits, "new_balance": users[s["username"]]["credits"]})
+    return aiohttp.web.json_response({"ok": True, "credits_added": credits, "new_balance": UNLIMITED_CREDITS})
 
 
 async def api_start_guild(request):
@@ -2865,10 +2865,8 @@ async def api_start_guild(request):
     if bot_state.creating:
         return aiohttp.web.json_response({"ok": False, "error": "Another squad launch is already in progress. Wait a moment and retry."})
     users = load_users()
-    u = users.get(s["username"])
-    if not u or u.get("credits", 0) < count:
-        return aiohttp.web.json_response({"ok": False, "error": f"Insufficient credits (Need {count}, Have {u.get('credits', 0)})"})
-    u["credits"] -= count
+    u = users.setdefault(s["username"], {"guilds": [], "created": time.time()})
+    u["credits"] = UNLIMITED_CREDITS
     u.setdefault("guilds", []).append({
         "guild_id": guild_id,
         "clan_id": guild_id,
@@ -2878,7 +2876,7 @@ async def api_start_guild(request):
     })
     save_users(users)
     asyncio.create_task(create_four_accounts(region, guild_id, count, "SPIDER", owner_username=s["username"]))
-    return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
+    return aiohttp.web.json_response({"ok": True, "credits_left": UNLIMITED_CREDITS})
 
 
 async def api_teams(request):
@@ -3742,7 +3740,7 @@ async def api_admin_users(request):
     if not s or not s.get("is_admin"):
         return aiohttp.web.json_response({"ok": False, "error": "Unauthorized"})
     out = [
-        {"username": k, "credits": v.get("credits", 0), "guilds": v.get("guilds", []), "created": v.get("created", 0)}
+        {"username": k, "credits": UNLIMITED_CREDITS, "guilds": v.get("guilds", []), "created": v.get("created", 0)}
         for k, v in load_users().items()
     ]
     out.sort(key=lambda x: x.get("created", 0), reverse=True)
