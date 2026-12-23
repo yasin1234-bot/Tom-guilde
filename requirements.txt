@@ -1,0 +1,9 @@
+aiohttp
+requests
+urllib3
+httpx
+pycryptodome
+protobuf>=7.35.1,<8
+protobuf-decoder
+google-play-scraper
+uvloop; sys_platform != "win32"
